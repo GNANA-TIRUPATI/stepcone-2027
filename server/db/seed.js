@@ -378,6 +378,5 @@ export async function seedDatabase() {
 }
 
 if (typeof import.meta?.url === 'string' && process.argv[1] === fileURLToPath(import.meta.url)) {
-  await seedDatabase();
-  console.log('[seed] Completed successfully');
+  seedDatabase().then(() => console.log('[seed] Completed successfully'));
 }
