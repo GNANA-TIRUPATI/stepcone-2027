@@ -1,4 +1,9 @@
 import serverless from 'serverless-http';
-import app from '../../server/index.js';
+import app, { ensureBooted } from '../../server/index.js';
 
-export const handler = serverless(app);
+const serverlessHandler = serverless(app);
+
+export const handler = async (event, context) => {
+  await ensureBooted();
+  return serverlessHandler(event, context);
+};

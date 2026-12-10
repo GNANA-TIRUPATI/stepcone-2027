@@ -303,8 +303,8 @@ const SEED_ANNOUNCEMENTS = [
   }
 ];
 
-export function seedDatabase() {
-  runMigrations();
+export async function seedDatabase() {
+  await runMigrations();
   const db = getDb();
 
   // Seed admin user if missing
@@ -378,6 +378,6 @@ export function seedDatabase() {
 }
 
 if (typeof import.meta?.url === 'string' && process.argv[1] === fileURLToPath(import.meta.url)) {
-  seedDatabase();
+  await seedDatabase();
   console.log('[seed] Completed successfully');
 }

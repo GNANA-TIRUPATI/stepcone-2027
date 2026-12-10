@@ -21,12 +21,26 @@ const __dirname =
     : path.resolve(process.cwd(), 'server');
 const rootDir = path.resolve(__dirname, '..');
 
-// Ensure schema & initial seed exist on boot
-seedDatabase();
+let bootPromise = null;
+export function ensureBooted() {
+  if (!bootPromise) {
+    bootPromise = seedDatabase();
+  }
+  return bootPromise;
+}
 
 const app = express();
 
 app.set('trust proxy', 1);
+
+app.use(async (_req, _res, next) => {
+  try {
+    await ensureBooted();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 app.use(
   helmet({
@@ -84,8 +98,10 @@ app.use((err, _req, res, _next) => {
 });
 
 if (!process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
-  app.listen(config.port, () => {
-    console.log(`[server] STEPCONE 2027 API listening on http://localhost:${config.port}`);
+  ensureBooted().then(() => {
+    app.listen(config.port, () => {
+      console.log(`[server] STEPCONE 2027 API listening on http://localhost:${config.port}`);
+    });
   });
 }
 
