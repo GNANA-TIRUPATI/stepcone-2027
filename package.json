@@ -1,0 +1,42 @@
+{
+  "name": "stepcone-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "STEPCONE 2027 (19th Edition: Genesis to Regenesis) — Full-stack web application reconstruction for GMRIT, Rajam",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,green \"npm run server:dev\" \"npm run client:dev\"",
+    "client:dev": "vite",
+    "server:dev": "node --watch server/index.js",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "db:migrate": "node server/db/migrate.js",
+    "db:seed": "node server/db/seed.js",
+    "test:e2e": "node tests/e2e/run-e2e.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "gsap": "^3.12.7",
+    "helmet": "^8.0.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}

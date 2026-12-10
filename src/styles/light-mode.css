@@ -1,0 +1,66 @@
+/* Light-mode refinements matching the reference STEPCONE 2027 stylesheet */
+html[data-theme="classic"][data-mode="light"] body {
+  background:
+    radial-gradient(900px 600px at 4% -6%, rgba(37, 99, 235, 0.08), transparent 62%),
+    radial-gradient(900px 650px at 104% 108%, rgba(22, 163, 74, 0.08), transparent 62%),
+    radial-gradient(700px 500px at 98% 4%, rgba(245, 158, 11, 0.05), transparent 60%),
+    #f6f9fb fixed;
+}
+
+html[data-theme="classic"][data-mode="light"] .scroll-progress {
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #16a34a, #f59e0b);
+}
+
+html[data-theme="classic"][data-mode="light"] .sx-head h2::after,
+html[data-theme="classic"][data-mode="light"] .flagship-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--lm-grad);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+}
+
+html[data-theme="classic"][data-mode="light"] .nb-link.is-active {
+  background: var(--lm-grad-d);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+}
+
+html[data-theme="classic"][data-mode="light"] .hero2-year {
+  -webkit-text-stroke: 0;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9 35%, #14b8a6 60%, #16a34a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="classic"][data-mode="light"] .hero2-btn--primary {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+}
+
+html[data-theme="classic"][data-mode="light"] .sf {
+  background: #e7f0ef;
+  border-top: 0;
+  position: relative;
+}
+
+html[data-theme="classic"][data-mode="light"] .sf::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #16a34a, #f59e0b);
+}
+
+html[data-theme="classic"][data-mode="light"] .sf-bar {
+  background: #dbe8e6;
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+tests/e2e/screenshots/
+.DS_Store
+Thumbs.db
