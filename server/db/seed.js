@@ -377,7 +377,7 @@ export function seedDatabase() {
   db.prepare('INSERT OR IGNORE INTO site_stats (key, value) VALUES (?, ?)').run('visits', 1900);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (typeof import.meta?.url === 'string' && process.argv[1] === fileURLToPath(import.meta.url)) {
   seedDatabase();
   console.log('[seed] Completed successfully');
 }

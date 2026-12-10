@@ -15,7 +15,10 @@ import announcementRoutes from './routes/announcements.js';
 import statsRoutes from './routes/stats.js';
 import adminRoutes from './routes/admin.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname =
+  typeof import.meta?.url === 'string'
+    ? path.dirname(fileURLToPath(import.meta.url))
+    : path.resolve(process.cwd(), 'server');
 const rootDir = path.resolve(__dirname, '..');
 
 // Ensure schema & initial seed exist on boot

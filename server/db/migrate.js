@@ -3,11 +3,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDb } from './connection.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname =
+  typeof import.meta?.url === 'string'
+    ? path.dirname(fileURLToPath(import.meta.url))
+    : path.resolve(process.cwd(), 'server', 'db');
 
 export function runMigrations() {
   const db = getDb();
-  const migDir = path.join(__dirname, 'migrations');
+  const migDir = fs.existsSync(path.join(__dirname, 'migrations'))
+    ? path.join(__dirname, 'migrations')
+    : path.resolve(process.cwd(), 'server', 'db', 'migrations');
   const files = fs.readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort();
 
   db.exec(`
@@ -38,6 +43,6 @@ export function runMigrations() {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (typeof import.meta?.url === 'string' && process.argv[1] === fileURLToPath(import.meta.url)) {
   runMigrations();
 }
