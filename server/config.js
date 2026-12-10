@@ -5,11 +5,17 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
+const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
 export const config = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
-  dbPath: path.resolve(rootDir, process.env.DB_PATH || './server/data/stepcone2027.db'),
+  dbPath: process.env.DB_PATH
+    ? path.resolve(rootDir, process.env.DB_PATH)
+    : isServerless
+      ? '/tmp/stepcone2027.db'
+      : path.resolve(rootDir, './server/data/stepcone2027.db'),
   sessionSecret: process.env.SESSION_SECRET || 'stepcone-2027-dev-secret-change-in-prod',
   sessionCookieName: process.env.SESSION_COOKIE_NAME || 'stepcone_session',
   adminSeed: {

@@ -34,7 +34,12 @@ app.use(
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  if (origin && (origin === config.clientOrigin || origin.startsWith('http://localhost:'))) {
+  if (
+    origin &&
+    (origin === config.clientOrigin ||
+      origin.startsWith('http://localhost:') ||
+      origin.endsWith('.netlify.app'))
+  ) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
@@ -75,6 +80,10 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
-app.listen(config.port, () => {
-  console.log(`[server] STEPCONE 2027 API listening on http://localhost:${config.port}`);
-});
+if (!process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  app.listen(config.port, () => {
+    console.log(`[server] STEPCONE 2027 API listening on http://localhost:${config.port}`);
+  });
+}
+
+export default app;
